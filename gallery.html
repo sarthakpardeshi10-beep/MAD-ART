@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery - Sudhir Chada</title>
+    <link rel="stylesheet" href="gallerystyle1.css">
+</head>
+
+<body>
+    <!-- NAVBAR -->
+    <div class="navbar">
+        <div class="logo">Sudhir Chada</div>
+        <div class="nav-links">
+            <a href="index1.html" class="active">Home</a>
+            <a href="about1.html" class="active">About</a>
+            <a href="gallery.html" class="active">Gallery</a>
+            <a href="contact.html" class="active">Contact</a>
+        </div>
+    </div>
+
+    <section class="gallery-header">
+        <h1>Gallery</h1>
+        <p>
+            Explore the complete collection of watercolor paintings, architectural studies,
+            and artistic expressions.
+        </p>
+    </section>
+
+    <section class="gallery" id="gallery">
+
+
+    </section>
+
+
+    <script>
+
+        const artworks = [
+
+            {
+                img: "3.11.jpeg",
+                title: "Harbor of Timeless Stories",
+                desc: "A rustic town rests along the waterfront, its aged buildings and narrow pathways echoing stories of the past. The warm earthy tones and subtle human presence bring life to the scene, while the quiet harbor reflects a world where history and everyday life blend seamlessly."
+            },
+
+            {
+                img: "5.11.PNG",
+                title: "Colors by the Riverside",
+                desc: "A charming riverside village bursts with soft pastel hues, capturing the beauty of simplicity. The calm waters, docked boats, and cozy homes create a dreamy setting, evoking feelings of nostalgia and warmth—as if time slows down in this peaceful corner of the world."
+            },
+
+            {
+                img: "6.11.PNG",
+                title: "Golden Reflections at Dusk",
+                desc: "As the sun dips behind the hills, a row of boats rests gently on shimmering waters. The golden light dances across the surface, blending with cool blues to create a mesmerizing contrast. This piece captures the quiet magic of dusk, where the day ends in perfect harmony."
+            },
+
+            {
+                img: "7.11.PNG",
+                title: "Whispers of the Quiet Lake",
+                desc: "A serene landscape where still waters mirror the soft hues of nature, this painting captures a moment untouched by time. The gentle ripples, distant swans, and fading autumn tones create a calming atmosphere, inviting the viewer into a peaceful escape where silence speaks louder than sound."
+            },
+
+            {
+                img: "8.11.PNG",
+                title: "Harbor of Reflections",
+                desc: "A lively waterfront town stands mirrored in the tranquil water below, blurring the line between reality and reflection. The vibrant boats and detailed architecture bring energy to the scene, while the soft sky and distant greenery balance it with calmness, creating a perfect harmony of motion and stillness."
+            }
+
+            // 👉 ADD MORE UP TO 25 SAME WAY
+
+        ];
+
+
+        // ===== LOGIC (AUTO CREATE CARDS) =====
+        const gallery = document.getElementById("gallery");
+
+        artworks.forEach(item => {
+            gallery.innerHTML += `
+    <a href="detail.html?img=${item.img}&title=${encodeURIComponent(item.title)}&desc=${encodeURIComponent(item.desc)}">
+      
+      <div class="gallery-card">
+
+        <div class="image-wrapper">
+          <img src="${item.img}">
+          <span class="tag">Featured</span>
+        </div>
+
+        <div class="card-content">
+          <h3>${item.title}</h3>
+          <p class="meta">Watercolor on Paper • 2024</p>
+          <p class="desc">${item.desc}</p>
+          <span class="link">View Details</span>
+        </div>
+
+      </div>
+
+    </a>
+  `;
+        });
+
+    </script>
+
+
+</body>
+
+</html>
